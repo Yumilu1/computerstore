@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Принтеры</title>
+
+</head>
+<body>
+<h1>Список принтеров</h1>
+
+<a href="/printers/add" class="btn-add">+ Добавить принтер</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Модель</th>
+        <th>Производитель</th>
+        <th>Тип</th>
+        <th>Цветность</th>
+        <th>Тип принтера</th>
+        <th>Цена</th>
+        <th>Количество</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="printer : ${printers}">
+        <td th:text="${printer.id}">1</td>
+        <td th:text="${printer.model}">Model</td>
+        <td th:text="${printer.maker}">Maker</td>
+        <td th:text="${printer.type}">Type</td>
+        <td th:text="${printer.color}">Color</td>
+        <td th:text="${printer.printerType}">PrinterType</td>
+        <td th:text="${printer.price}">50000</td>
+        <td th:text="${printer.count}">10</td>
+        <td class="actions">
+            <a th:href="@{/printers/edit/{id}(id=${printer.id})}">Редактировать</a>
+            <a th:href="@{/printers/delete/{id}(id=${printer.id})}" onclick="return confirm('Удалить принтер?')">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/">← На главную</a></p>
+</body>
+</html>

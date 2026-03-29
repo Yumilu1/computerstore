@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Настольные компьютеры</title>
+
+</head>
+<body>
+<h1>Список настольных компьютеров</h1>
+
+<a href="/pcs/add" class="btn-add">+ Добавить компьютер</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Модель</th>
+        <th>Производитель</th>
+        <th>Тип</th>
+        <th>Процессор (ГГц)</th>
+        <th>ОЗУ (ГБ)</th>
+        <th>ЖД (ГБ)</th>
+        <th>CD</th>
+        <th>Цена</th>
+        <th>Количество</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="pc : ${pcs}">
+        <td th:text="${pc.id}">1</td>
+        <td th:text="${pc.model}">Model</td>
+        <td th:text="${pc.maker}">Maker</td>
+        <td th:text="${pc.type}">Type</td>
+        <td th:text="${pc.speed}">2.5</td>
+        <td th:text="${pc.ram}">8</td>
+        <td th:text="${pc.hd}">512</td>
+        <td th:text="${pc.cd}">DVD</td>
+        <td th:text="${pc.price}">50000</td>
+        <td th:text="${pc.count}">10</td>
+        <td class="actions">
+            <a th:href="@{/pcs/edit/{id}(id=${pc.id})}">Редактировать</a>
+            <a th:href="@{/pcs/delete/{id}(id=${pc.id})}" onclick="return confirm('Удалить?')">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/">← На главную</a></p>
+</body>
+</html>

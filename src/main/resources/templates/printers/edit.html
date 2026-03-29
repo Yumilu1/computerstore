@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Редактировать принтер</title>
+
+</head>
+<body>
+<h1>Редактировать принтер</h1>
+
+<form th:action="@{/printers/edit/{id}(id=${printer.id})}" th:object="${printer}" method="post">
+    <div>
+        <label>ID:</label>
+        <input type="text" th:field="*{id}" readonly>
+    </div>
+    <div>
+        <label>Модель:</label>
+        <input type="text" th:field="*{model}" required>
+    </div>
+    <div>
+        <label>Производитель:</label>
+        <input type="text" th:field="*{maker}" required>
+    </div>
+    <div>
+        <label>Тип:</label>
+        <input type="text" th:field="*{type}" required>
+    </div>
+    <div>
+        <label>Цветность:</label>
+        <select th:field="*{color}" required>
+            <option value="цветной">Цветной</option>
+            <option value="черно-белый">Черно-белый</option>
+        </select>
+    </div>
+    <div>
+        <label>Тип принтера:</label>
+        <select th:field="*{printerType}" required>
+            <option value="матричный">Матричный</option>
+            <option value="струйный">Струйный</option>
+            <option value="лазерный">Лазерный</option>
+        </select>
+    </div>
+    <div>
+        <label>Цена:</label>
+        <input type="number" step="0.01" th:field="*{price}" required>
+    </div>
+    <div>
+        <label>Количество:</label>
+        <input type="number" th:field="*{count}" required>
+    </div>
+    <div>
+        <button type="submit">Сохранить</button>
+        <a href="/printers">Отмена</a>
+    </div>
+</form>
+</body>
+</html>
